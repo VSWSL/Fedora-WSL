@@ -39,6 +39,13 @@ jobs:
           curl.exe --fail --location --silent --show-error --retry 5 --retry-all-errors --output "$dir/rootfs.tar.gz" $env:ROOTFS_URL
           if ($LASTEXITCODE -ne 0) { throw "Could not download $env:ROOTFS_URL" }
 
+          # The package version starts with the Fedora release it contains.
+          $version = ([xml](Get-Content 'FedoraWSL-Appx/MyDistro.appxmanifest' -Raw)).Package.Identity.Version
+          $release = (tar.exe -xOzf "$dir/rootfs.tar.gz" usr/lib/os-release | Select-String '^VERSION_ID=(\d+)').Matches.Groups[1].Value
+          if ($version.Split('.')[0] -ne $release) {
+            Write-Output "::warning title=Release mismatch::Package version $version contains Fedora $release. Publish the matching rootfs before releasing."
+          }
+
       # Sign with the repository's test certificate when it is available and
       # usable. Pull requests from forks never see the secret, so they get a
       # certificate that lives only as long as this job.

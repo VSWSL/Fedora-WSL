@@ -62,7 +62,7 @@ Run `wsl --update` in PowerShell, then start the app again.
 
 ### Running programs for other CPU architectures
 
-Install `qemu-user-binfmt`, then run `wsl --shutdown` in PowerShell and start Fedora again. Installations made from release 41 or older also need these lines in `/etc/wsl.conf`:
+Install `qemu-user-binfmt`, then run `wsl --shutdown` in PowerShell and start Fedora again. Installations made with a version before 45 also need these lines in `/etc/wsl.conf`:
 
 ```ini
 [boot]
@@ -78,10 +78,19 @@ systemd is off by default. To turn it on, replace the contents of `/etc/wsl.conf
 systemd=true
 ```
 
-Installations made from release 41 or older also need the units that get in the way of WSL turned off first:
+Installations made with a version before 45 also need the units that get in the way of WSL turned off first:
 
 ```sh
 sudo systemctl mask NetworkManager.service systemd-networkd.service systemd-resolved.service tmp.mount
+```
+
+### Graphical apps do not use the GPU
+
+If `glxinfo -B` (from `glx-utils`) shows llvmpipe, update Fedora and ask for the WSL driver:
+
+```sh
+sudo dnf install mesa-dri-drivers
+export GALLIUM_DRIVER=d3d12
 ```
 
 ### "error loading dictionary" when setting a password
