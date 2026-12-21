@@ -54,11 +54,45 @@
 
 ***Note*** - The password entering feild does not display your password but it still records it
 
+## FAQ
+
+### WSL 2 requires an update to its kernel component (0x800701bc)
+
+Run `wsl --update` in PowerShell, then start the app again.
+
+### Running programs for other CPU architectures
+
+Install `qemu-user-binfmt`, then run `wsl --shutdown` in PowerShell and start Fedora again. Installations made from release 41 or older also need these lines in `/etc/wsl.conf`:
+
+```ini
+[boot]
+command = "shopt -s nullglob; for f in /usr/lib/binfmt.d/*.conf; do cat $f > /proc/sys/fs/binfmt_misc/register; done"
+```
+
+### Using systemd
+
+systemd is off by default. To turn it on, replace the contents of `/etc/wsl.conf` with these lines, then run `wsl --shutdown` in PowerShell. It needs WSL 2.5.1 or newer:
+
+```ini
+[boot]
+systemd=true
+```
+
+Installations made from release 41 or older also need the units that get in the way of WSL turned off first:
+
+```sh
+sudo systemctl mask NetworkManager.service systemd-networkd.service systemd-resolved.service tmp.mount
+```
+
+### "error loading dictionary" when setting a password
+
+The password is still set. To get rid of the message, run `sudo dnf install cracklib-dicts`.
+
 ## Build
 
 ### Prerequisites
 
-- Visual Studio 2022
+- Visual Studio 2022 with the "Desktop development with C++" and "Universal Windows Platform development" workloads. Visual Studio 2026 does not work, because it lacks the v143 tools for UWP
 - Python
 
 ### Getting Started
@@ -72,9 +106,7 @@
   - Select "Choose Certificate"
   - Click the Configure Certificate drop-down and select Create test certificate.
 
-- Copy tar.gz containing your distro into the x64 folder at the root of the project and rename it to rootfs.tar.gz
-
-***Note*** - You can get the rootfs.tar.gz file from the releases page 
+- Download `rootfs.amd64.tar.gz` from the [rootfs releases](https://github.com/VSWSL/Fedora-WSL-RootFS/releases/latest), copy it into the x64 folder at the root of the project and rename it to rootfs.tar.gz
 
 - Then open a terminal window in the root of the project and type in the command
 
