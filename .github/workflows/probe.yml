@@ -1,0 +1,21 @@
+name: Windows probe
+on:
+  push:
+    branches: [claude/windows-test]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  old-build:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 50912691468
+          github-token: ${{ github.token }}
+          name: FedoraWSL-Appx-x64-release
+          path: package
+      - shell: pwsh
+        run: test/launcher.ps1 package
