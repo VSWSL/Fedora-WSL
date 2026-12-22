@@ -46,7 +46,7 @@
 
 - You can install Fedora WSL from [Microsoft Store](https://apps.microsoft.com/store/detail/fedora-wsl/9NPCP8DRCHSN) ***OR*** if you don't want to use Microsoft Store then download the latest msix package from [Release Page](https://github.com/VSWSL/Fedora-WSL/releases/latest)
 
-***Note*** - to install manually from the msix package you need to install the .cer file first to the "Trusted Root Certificate Store" of the "local machine"
+***Note*** - to install manually from the msix package you need to install the .cer file first, to the "Trusted People" store of the "Local Machine"
 
 - After installation is complete from microsoft store or manual install when you open the app you will be presented with a screen to create a user account go ahead with it and complete the account creation to finish installation
 
